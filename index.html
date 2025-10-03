@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Survei - Pemerintah Kabupaten Kotawaringin Barat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#FFFFFF',
+                        accent: '#F59E0B',
+                        neutral: '#6B7280',
+                        bgOfficial: '#F8FAFC',
+                        surface: 'rgba(255, 255, 255, 0.95)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 0 1px rgba(30, 64, 175, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        body {
+            background-image: url('dika.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .radio-custom:checked + span::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .radio-custom {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .radio-custom::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            background: white;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 font-sans antialiased text-gray-800">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="glass text-white rounded-3xl p-8 mb-8 animate-fade-in shadow-soft">
+            <div class="flex items-center justify-between">
+                <!-- Emblem -->
+                <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center shadow-lg overflow-hidden backdrop-blur-sm">
+                    <img src="gambar.png" alt="Lambang Daerah" class="w-16 h-16 object-contain">
+                </div>
+                <!-- Title -->
+                <div class="text-right space-y-1">
+                    <h1 class="text-3xl font-bold text-accent drop-shadow-md">Portal Survei Dinas </h1>
+                    <p class="text-xl font-semibold">Pemerintah Kabupaten Kotawaringin Barat</p>
+                    <p class="text-base opacity-90">Dinas Perumahan Rakyat dan Pekerjaan Umum</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-soft overflow-hidden border border-white/20 animate-slide-up glow">
+            <form id="surveyForm" class="p-8 space-y-8">
+                <!-- Section 1: Pendapat -->
+                <div class="border-b border-gray-200 pb-8">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Pendapat Responden tentang Pelayanan
+                    </h3>
+                    
+                    <!-- Pertanyaan 1 -->
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold text-gray-800 mb-4 leading-relaxed">
+                            1. Bagaimana pendapat Anda tentang kesesuaian persyaratan pelayanan dengan jenis pelayanannya?
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-red-300 hover:bg-red-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kesesuaian" class="radio-custom sr-only text-red-500" value="tidak_sesuai">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Tidak Sesuai</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-red-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-yellow-300 hover:bg-yellow-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kesesuaian" class="radio-custom sr-only text-yellow-500" value="kurang_sesuai">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Kurang Sesuai</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-yellow-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-green-300 hover:bg-green-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kesesuaian" class="radio-custom sr-only text-green-500" value="sesuai">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Sesuai</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-accent hover:bg-accent/10 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kesesuaian" class="radio-custom sr-only text-accent" value="sangat_sesuai">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Sangat Sesuai</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan 2 -->
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold text-gray-800 mb-4 leading-relaxed">
+                            2. Bagaimana persepsi Anda tentang kemudahan prosedur pelayanan di unit ini?
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-red-300 hover:bg-red-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kemudahan" class="radio-custom sr-only text-red-500" value="tidak_mudah">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Tidak Mudah</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-red-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-yellow-300 hover:bg-yellow-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kemudahan" class="radio-custom sr-only text-yellow-500" value="kurang_mudah">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Kurang Mudah</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-yellow-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-green-300 hover:bg-green-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kemudahan" class="radio-custom sr-only text-green-500" value="mudah">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Mudah</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-accent hover:bg-accent/10 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kemudahan" class="radio-custom sr-only text-accent" value="sangat_mudah">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Sangat Mudah</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan 3 -->
+                    <div class="mb-0">
+                        <label class="block text-lg font-semibold text-gray-800 mb-4 leading-relaxed">
+                            3. Bagaimana pendapat Anda tentang kecepatan waktu dalam memberikan pelayanan?
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-red-300 hover:bg-red-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-red-500" value="tidak_cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Tidak Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-red-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-yellow-300 hover:bg-yellow-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-yellow-500" value="kurang_cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Kurang Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-yellow-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-green-300 hover:bg-green-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-green-500" value="cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-accent hover:bg-accent/10 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-accent" value="sangat_cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Sangat Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+
+                 <!-- Pertanyaan 3 -->
+                    <div class="mb-0">
+                        <label class="block text-lg font-semibold text-gray-800 mb-4 leading-relaxed">
+                            4. Bagaimana pendapat Anda tentang respon oleh Pekerja Di ?
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-red-300 hover:bg-red-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-red-500" value="tidak_cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Tidak Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-red-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-yellow-300 hover:bg-yellow-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-yellow-500" value="kurang_cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Kurang Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-yellow-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-green-300 hover:bg-green-50/30 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-green-500" value="cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                            <label class="relative flex items-center p-4 bg-gray-50/50 rounded-xl border border-gray-200 hover:border-accent hover:bg-accent/10 transition-all duration-300 cursor-pointer group">
+                                <input type="radio" name="kecepatan" class="radio-custom sr-only text-accent" value="sangat_cepat">
+                                <span class="text-sm font-medium text-gray-700 ml-1 relative z-10">Sangat Cepat</span>
+                                <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <!-- Submit -->
+                <div class="text-center pt-8">
+                    <button type="submit" class="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary text-white font-bold py-4 px-12 rounded-xl transition-all duration-300 shadow-lg hover:shadow-glow transform hover:scale-105 inline-flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Submit survei 
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-sm text-white/90 glass rounded-3xl py-6 shadow-soft">
+            <p>&copy; 2025 Pemerintah Kabupaten Kotawaringin Barat</p>
+        </div>
+    </div>
+
+    <script>
+        // Custom radio selection with color changes
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Reset all labels in the question group
+                const questionDiv = this.closest('div.mb-8, div.mb-0');
+                const labels = questionDiv.querySelectorAll('label');
+                labels.forEach(label => {
+                    label.classList.remove(
+                        'border-red-500', 'bg-red-100', 'ring-2', 'ring-red-200',
+                        'border-yellow-500', 'bg-yellow-100', 'ring-2', 'ring-yellow-200',
+                        'border-green-500', 'bg-green-100', 'ring-2', 'ring-green-200',
+                        'border-accent', 'bg-accent-50', 'ring-2', 'ring-accent-200'
+                    );
+                });
+                // Style selected label
+                const selectedLabel = this.closest('label');
+                const value = this.value;
+                if (value.includes('tidak')) {
+                    selectedLabel.classList.add('border-red-500', 'bg-red-100', 'ring-2', 'ring-red-200/50');
+                } else if (value.includes('kurang')) {
+                    selectedLabel.classList.add('border-yellow-500', 'bg-yellow-100', 'ring-2', 'ring-yellow-200/50');
+                } else if (['sesuai', 'mudah', 'cepat'].includes(value)) {
+                    selectedLabel.classList.add('border-green-500', 'bg-green-100', 'ring-2', 'ring-green-200/50');
+                } else {
+                    selectedLabel.classList.add('border-accent', 'bg-accent-50', 'ring-2', 'ring-accent-200/50');
+                }
+            });
+        });
+
+        // Form submit
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simple validation
+            const required = document.querySelectorAll('input[type="radio"]:checked');
+            if (required.length < 3) {
+                alert('Mohon lengkapi semua pertanyaan survei.');
+                return;
+            }
+            if (confirm('Apakah Anda yakin ingin mengirimkan survei ini? Data tidak dapat diubah setelah dikirim.')) {
+                alert('Terima kasih atas partisipasi Anda! Survei telah berhasil dikirim.');
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>
+```
